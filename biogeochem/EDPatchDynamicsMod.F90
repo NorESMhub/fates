@@ -108,8 +108,7 @@ module EDPatchDynamicsMod
   use FatesRunningMeanMod,    only : ema_sdlng_emerg_h2o, ema_sdlng_mort_par, ema_sdlng2sap_par
   use FatesRunningMeanMod,    only : ema_24hr, fixed_24hr, ema_lpa, ema_longterm
   use FatesRadiationMemMod,   only : num_swb
-  use EDCohortDynamicsMod  , only : terminate_cohorts
-  
+
   ! CIME globals
   use shr_infnan_mod       , only : nan => shr_infnan_nan, assignment(=)
   use shr_log_mod          , only : errMsg => shr_log_errMsg
@@ -3439,7 +3438,7 @@ contains
 
   ! ============================================================================
 
-  subroutine terminate_patches(csite, bc_in)
+  subroutine terminate_patches(csite, bc_in, min_area)
     
     !
     ! !DESCRIPTION:
@@ -3450,7 +3449,7 @@ contains
     ! !ARGUMENTS:
     type(ed_site_type), target, intent(inout) :: csite
     type(bc_in_type), intent(in)              :: bc_in
-!    real(r8),intent(in)                       :: min_area ! minimum allowable patch area [m2]
+    real(r8),intent(in)                       :: min_area ! minimum allowable patch area [m2]
     !
     ! !LOCAL VARIABLES:
     type(fates_patch_type), pointer :: cpatch        ! current patch
@@ -3649,8 +3648,7 @@ contains
     type(fates_patch_type),pointer :: patchpointer
     real(r8) :: state_vector_driver(n_landuse_cats)  ! [m2/m2]
     real(r8) :: state_vector_internal(n_landuse_cats)  ! [m2/m2]
-    integer :: n_landuse_cats
-    integer :: i_landuse
+    integer :: i_landuse_cats
     
     write(fates_log(),*) 'FATES is having difficulties fusing very small patches.'
     write(fates_log(),*) 'It is possible that a either a secondary or primary'
